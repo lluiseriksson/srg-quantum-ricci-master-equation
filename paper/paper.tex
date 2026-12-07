@@ -51,7 +51,7 @@ This single master identity collapses $v^3$-dimensional complete Bakry--\'Emery 
 \item \emph{Local-Spectrum Closure of Boundary Families:} Using the exact spectrum of $A_{N(w)}$, we prove global ceiling saturation for \emph{all} Generalized Quadrangles $GQ(s, t)$ ($s, t \ge 1$, including rook graphs $K_m \times K_m$) and \emph{all} Triangular Graphs $T(n) = J(n, 2)$ ($n \ge 4$).
 \item \emph{Cospectral Quantum BSM Distinguishing Power:} Although cospectral SRGs share identical global adjacency spectra and identical ground curvature $\kcb$, their excited BSM spectra $f(\spec(A_{N(w)}|_{\mathbf{1}^\perp}))$ completely separate non-isomorphic cospectral families: Rook $K_4 \times K_4$ vs.\ Shrikhande on $\srg(16, 6, 2, 2)$ (excited gaps $\frac{15}{16}$ vs.\ $\frac{7}{16}$), and a full $4$-way separation of $T(8)$ and all three Chang graphs on $\srg(28, 12, 6, 4)$ ($\frac{13}{4} < \frac{11}{2}-\sqrt{5} < 5-\sqrt{3} < \frac{7}{2}$, with $\mathrm{Chang}_3$ attaining the exact parabola vertex $\frac{13}{4}$).
 \end{enumerate}
-All $20$ all-parameter algebraic theorems are machine-checked in standalone zero-Mathlib Lean~4.36.0 (under \texttt{-DwarningAsError=true}, zero \texttt{sorry}) paired with an AST-audited zero-float $\Q$ suite ($6$ suites across $16$ concrete SRGs up to $50$-vertex Hoffman--Singleton, $8$ direct operator-level Cartan Schur matches, and exact $LDL^T$ cospectral separations).
+All $20$ all-parameter algebraic theorems are verified in standalone zero-Mathlib Lean~4.36.0 (\texttt{-DwarningAsError=true}, zero \texttt{sorry}) paired with an AST-audited zero-float $\Q$ suite ($6$ suites across $16$ concrete SRGs up to $50$-vertex Hoffman--Singleton, $8$ direct operator-level Cartan Schur matches, and exact Faddeev--LeVerrier plus $LDL^T$ cospectral separations).
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -88,10 +88,10 @@ where $M^{(w)}(G) = M_{\mathrm{bare}}^{(w)} - Q_{\mathrm{2hop}}^{(w)} - \frac{v-
   \bigl(Q_{\mathrm{2hop}}^{(w)}\bigr)_{uv} &= \sum_{\substack{z \notin \{w\}\cup N(w)\\ c_z^{(w)} > 0}} \frac{\mathbf{1}_{u \sim z}\mathbf{1}_{v \sim z}}{c_z^{(w)}}, &
   c_z^{(w)} &= |N(w) \cap N(z)|,\label{eq:q2hop}
 \end{align}
-and $\kappa_{1\times 1}(G) = \min_{\{b,c\}\in E}(\frac{k}{2} + \frac{T_{bc}}{4})$.
+and $\kappa_{1\times 1}(G) = \min_{\{b,c\}\in E}(\frac{k}{2} + \frac{T_{bc}}{4})$, where $T_{uv} := |N(u) \cap N(v)|$ denotes the number of common neighbors (triangles on edge $\{u,v\}$).
 
 \begin{theorem}[Universal SRG Quantum Ricci Master Equation \& Parabola Bound]\label{thm:master}
-Let $G = \srg(v, k, \lambda, \mu)$ be any connected strongly regular graph ($\mu \ge 1$, $v \ge 5$, $k \ge 2$). Fix any vertex $w \in V$ and let $A := A_{N(w)} \in \{0,1\}^{k\times k}$ be the adjacency matrix of the induced $\lambda$-regular first subconstituent $N(w)$.
+Let $G = \srg(v, k, \lambda, \mu)$ be any connected non-complete strongly regular graph ($\mu \ge 1$, $v \ge 5$, $2 \le k < v - 1$). Fix any vertex $w \in V$ and let $A := A_{N(w)} \in \{0,1\}^{k\times k}$ be the adjacency matrix of the induced $\lambda$-regular first subconstituent $N(w)$.
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
 \item \emph{Exact Master Identity:} The $k \times k$ BSM matrix $M^{(w)}(G)$ equals
 \begin{equation}\label{eq:srg_master}
@@ -116,7 +116,7 @@ Hence if the \emph{parabola margin} satisfies
   \mathcal{M}(v, k, \lambda, \mu) := \frac{k}{2} - \frac{k}{\mu} + 1 - \frac{\lambda^2}{4\mu} - \frac{1}{v} \ge 0,
 \end{equation}
 then $G$ \emph{unconditionally saturates the universal triangle ceiling}: $\kcb(\Lgen_G) = \frac{\lambda}{4} + \frac{1}{v}$, completely independent of the local structure of $N(w)$.
-\item \emph{Cauchy Interlacing Endpoint Identity:} Let $r > 0 > s$ be the two nontrivial global adjacency eigenvalues of $G$, solving $x^2 - (\lambda - \mu)x - (k - \mu) = 0$. Every $x \in \spec(A_{N(w)}|_{\mathbf{1}^\perp})$ satisfies $s \le x \le r$ by Cauchy interlacing, and at both global endpoints the $-\frac{k}{\mu} + 1$ terms cancel identically:
+\item \emph{Cauchy Interlacing Endpoint Identity:} Let $r \ge 0 > s$ be the two nontrivial global adjacency eigenvalues of $G$ ($r > 0$ for every primitive SRG, $r = 0$ for imprimitive complete multipartite SRGs $\mu = k$), solving $x^2 - (\lambda - \mu)x - (k - \mu) = 0$. Every $x \in \spec(A_{N(w)}|_{\mathbf{1}^\perp})$ satisfies $s \le x \le r$ by Cauchy interlacing, and at both global endpoints the $-\frac{k}{\mu} + 1$ terms cancel identically:
 \begin{equation}\label{eq:cauchy_end}
   f(r) = \frac{2k + \lambda}{4} - r, \qquad f(s) = \frac{2k + \lambda}{4} - s.
 \end{equation}
@@ -141,7 +141,7 @@ Meanwhile, $M_{\mathrm{bare}}^{(w)} = \frac{2k + \lambda}{4} I_k - A + \frac{1}{
 \section{The $\mu = 1$ Law and Sharp $\mu = 2$ Triangle-Free Phase Transition}\label{sec:mu2}
 
 \begin{theorem}[Complete $\mu = 1$ Classification and $\mu = 2$ Phase Transition]\label{thm:mu2}
-Let $G = \srg(v, k, \lambda, \mu)$ be any connected strongly regular graph ($v \ge 5, k \ge 2$).
+Let $G = \srg(v, k, \lambda, \mu)$ be any connected non-complete strongly regular graph ($v \ge 5$, $2 \le k < v - 1$).
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
 \item \emph{All $\mu = 1$ SRGs Break the Ceiling:} If $\mu = 1$, then $N(w)$ contains no induced $P_3$ and is a disjoint union of $\frac{k}{\lambda+1}$ cliques $K_{\lambda+1}$, so $\spec(A_{N(w)}|_{\mathbf{1}^\perp}) \subseteq \{\lambda, -1\}$. Evaluating \eqref{eq:srg_spec} gives $f(\lambda) = 1 - \frac{2k - \lambda}{4} < f(-1) = 2 + \frac{5\lambda - 2k}{4}$ and $f(\lambda) < \frac{\lambda}{4} + \frac{1}{v}$, proving exact global curvature
 \begin{equation}\label{eq:mu1}
@@ -154,7 +154,7 @@ Let $G = \srg(v, k, \lambda, \mu)$ be any connected strongly regular graph ($v \
     +\dfrac{1}{v} > 0 & \text{if } \mu \ge 2\ \text{(unconditional ceiling saturation)}.
   \end{cases}
 \end{equation}
-In particular, across all seven known triangle-free SRGs plus the hypothetical $57$-regular Moore graph:
+In particular, across all seven known primitive triangle-free SRGs plus the hypothetical $57$-regular Moore graph:
 \[
   \kcb(C_5) = 0,\;\;
   \kcb(\text{Petersen}) = -\frac{1}{2},\;\;
@@ -191,14 +191,14 @@ We now harvest the full power of Theorem~\ref{thm:master}(3) (the Parabola Crite
 Family / Graph & Parameters $(v, k, \lambda, \mu)$ & Choi dim $v^3$ & Exact $\kcb(\Lgen_G)$ & Parabola $\mathcal{M}$ & Proof Mechanism \\
 \midrule
 Moore / $\mu = 1$ ($\lambda=0$) & $(k^2+1, k, 0, 1)$ & $125 \to 3.4\times 10^{10}$ & $1 - \frac{k}{2} \le 0$ & $< 0$ & Local $A = 0$ (Thm~\ref{thm:mu2}) \\
-Triangle-free ($\mu \ge 2$) & $(v, k, 0, \mu)$ & $4096 \to 10^6$ & $\frac{1}{v} > 0$ & $\ge 1 - \frac{1}{v} > 0$ & Parabola (Thm~\ref{thm:mu2}) \\
+Triangle-free ($\mu \ge 2$, prim.) & $(v, k, 0, \mu)$ & $4096 \to 10^6$ & $\frac{1}{v} > 0$ & $\ge 1 - \frac{1}{v} > 0$ & Parabola (Thm~\ref{thm:mu2}) \\
 Conference / Paley $P(q)$ & $(4t+1, 2t, t-1, t)$ ($t\ge 2$) & $729 \to \infty$ & $\frac{t-1}{4} + \frac{1}{4t+1}$ & $> 0\ \forall t \ge 2$ & Parabola (Thm~\ref{thm:infinite}) \\
 Kneser $KG(n,2)$ ($n \ge 6$) & $\bigl(\binom{n}{2},\binom{n-2}{2},\binom{n-4}{2},\binom{n-3}{2}\bigr)$ & $3375 \to \infty$ & $\frac{(n-4)(n-5)}{8} + \frac{2}{n(n-1)}$ & $> 0\ \forall n \ge 6$ & Parabola (Thm~\ref{thm:infinite}) \\
-Symplectic Polar $Sp(2m,q)$ & $\bigl(\frac{q^{2m}-1}{q-1}, q\mu, \mu-2, \frac{q^{2m-2}-1}{q-1}\bigr)$ & $3375 \to \infty$ & $\frac{\mu-2}{4} + \frac{1}{v}$ & $> 0\ \forall m, q \ge 2$ & Parabola (Thm~\ref{thm:infinite}) \\
+Symplectic Polar $Sp(2m,q)$ & $\bigl(\frac{q^{2m}-1}{q-1}, q\mu, \mu-2, \frac{q^{2m-2}-1}{q-1}\bigr)$ & $3375 \to \infty$ & $\frac{\mu-2}{4} + \frac{1}{v}$ & $> 0\ \forall m \ge 2$, prime power $q \ge 2$ & Parabola (Thm~\ref{thm:infinite}) \\
 Gen.\ Quadrangle $GQ(s,t)$ & $((s+1)(st+1), s(t+1), s-1, t+1)$ & $64 \to \infty$ & $\frac{s-1}{4} + \frac{1}{(s+1)(st+1)}$ & mixed ($\mu=2$) & Local $(t+1)K_s$ (Thm~\ref{thm:boundary}) \\
 Triangular $T(n)$ ($n \ge 4$) & $\bigl(\binom{n}{2}, 2n-4, n-2, 4\bigr)$ & $216 \to \infty$ & $\frac{n-2}{4} + \frac{2}{n(n-1)}$ & $<0$ ($n \ge 12$) & Local $K_2\square K_{n-2}$ (Thm~\ref{thm:boundary}) \\
 \midrule
-Schlafli ($E_6$) & $(27, 16, 10, 8)$ & $19{,}683$ & $\frac{137}{54}$ & $+\frac{4145}{1080} > 0$ & Parabola + exact $16\times 16$ \\
+Schl\"afli ($E_6$) & $(27, 16, 10, 8)$ & $19{,}683$ & $\frac{137}{54}$ & $+\frac{829}{216} > 0$ & Parabola + exact $16\times 16$ \\
 McLaughlin ($McL$) & $(275, 112, 30, 56)$ & $2.08 \times 10^7$ & $\frac{4127}{550}$ & $+50.9785 > 0$ & Parabola (Thm~\ref{thm:infinite}) \\
 Suzuki ($Suz$) & $(1782, 416, 100, 96)$ & $5.66 \times 10^9$ & $\frac{44551}{1782}$ & $+178.6244 > 0$ & Parabola (Thm~\ref{thm:infinite}) \\
 Conway ($Co_2$) & $(2300, 891, 378, 324)$ & $1.22 \times 10^{10}$ & $\frac{217351}{2300}$ & $+333.4996 > 0$ & Parabola (Thm~\ref{thm:infinite}) \\
@@ -210,13 +210,13 @@ Fischer ($Fi_{22}$) & $(3510, 693, 180, 126)$ & $4.32 \times 10^{10}$ & $\frac{1
 \begin{theorem}[Unconditional Parabola Saturation: Classical Families \& Sporadic Tower]\label{thm:infinite}
 \leavevmode
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-\item \emph{All Conference Graphs and Paley Graphs $P(q)$ ($q \ge 9$):} Every Conference graph $\srg(4t+1, 2t, t-1, t)$ with $t \ge 2$ (including every Paley graph $P(q)$ for prime powers $q = 4t + 1 \ge 9$) satisfies $\mathcal{M} > 0$ and $\kcb(\Lgen_G) = \frac{t - 1}{4} + \frac{1}{4t + 1}$, with exact self-complementary invariance $\kcb(\Lgen_G) = \kcb(\Lgen_{\bar G})$ and asymptotic ratio $\kcb(P(q)) / \lambda_{\mathrm{gap}}(P(q)) \to \frac{1}{4}$.
+\item \emph{All Conference Graphs and Paley Graphs $P(q)$ ($q \ge 9$):} Every Conference graph $\srg(4t+1, 2t, t-1, t)$ with $t \ge 2$ (including every Paley graph $P(q)$ for prime powers $q = 4t + 1 \ge 9$) satisfies $\mathcal{M} > 0$ and $\kcb(\Lgen_G) = \frac{t - 1}{4} + \frac{1}{4t + 1}$, with exact complement invariance $\kcb(\Lgen_G) = \kcb(\Lgen_{\bar G})$ and asymptotic ratio $\kcb(P(q)) / \lambda_{\mathrm{gap}}(P(q)) \to \frac{1}{4}$, where $\lambda_{\mathrm{gap}}(P(q)) := \frac{k - r}{2} = \frac{q - \sqrt{q}}{4}$ is the classical Davies Markov spectral gap.
 \item \emph{All Kneser Graphs $KG(n, 2)$ ($n \ge 6$):} Every $KG(n, 2)$ with $n \ge 6$ satisfies $\mathcal{M} > 0$ and $\kcb(\Lgen_{KG(n,2)}) = \frac{(n-4)(n-5)}{8} + \frac{2}{n(n-1)}$ (contrasting with $KG(5,2) = \text{Petersen}$ at $-\frac{1}{2}$).
 \item \emph{All Symplectic Polar Graphs $Sp(2m, q)$ ($m \ge 2, q \ge 2$):} For every $m \ge 2$ and every prime power $q \ge 2$, the collinearity graph $Sp(2m, q)$ on isotropic points of $\mathrm{PG}(2m-1, \F_q)$ has $\mu = \frac{q^{2m-2}-1}{q-1} \ge 3$, $k = q\mu$, $\lambda = \mu - 2$, and $v = \frac{q^{2m}-1}{q-1} \ge 15$, satisfying $\mathcal{M} > 0$ unconditionally and
 \[
   \kcb\bigl(\Lgen_{Sp(2m,q)}\bigr) = \frac{q^{2m-2} - 2q + 1}{4(q - 1)} + \frac{q - 1}{q^{2m} - 1}.
 \]
-\item \emph{Sporadic Simple Group SRG Tower:} Conditional solely on their standard SRG parameters $(v, k, \lambda, \mu)$ \cite{BCN1989,BrouwerVanMaldeghem2022}, every graph in the sporadic and finite-geometry tower satisfies $\mathcal{M} > 0$ unconditionally (Table~\ref{tab:atlas}), giving exact global curvatures $\frac{137}{54}$ (Schlafli $E_6$), $\frac{31}{108}$ ($GQ(2,4)$ complement), $\frac{57}{112}$ ($GQ(3,9)$), $\frac{4127}{550}$ (McLaughlin), $\frac{44551}{1782}$ (Suzuki), $\frac{217351}{2300}$ (Conway $Co_2$), and $\frac{157951}{3510}$ (Fischer $Fi_{22}$, $d_{\mathrm{Choi}} = 43{,}243{,}551{,}000$).
+\item \emph{Sporadic Simple Group SRG Tower:} Conditional solely on their standard SRG parameters $(v, k, \lambda, \mu)$ \cite{BCN1989,BrouwerVanMaldeghem2022}, every graph in the sporadic and finite-geometry tower satisfies $\mathcal{M} > 0$ unconditionally (Table~\ref{tab:atlas}), giving exact global curvatures $\frac{137}{54}$ (Schl\"afli $E_6$), $\frac{31}{108}$ ($GQ(2,4)$, the Schl\"afli complement), $\frac{57}{112}$ ($GQ(3,9)$), $\frac{4127}{550}$ (McLaughlin), $\frac{44551}{1782}$ (Suzuki), $\frac{217351}{2300}$ (Conway $Co_2$), and $\frac{157951}{3510}$ (Fischer $Fi_{22}$, $d_{\mathrm{Choi}} = 43{,}243{,}551{,}000$).
 \item \emph{Universal Necessary Condition for $\mu \ge 2$ Ceiling Breaking:} If \emph{any} $\srg(v, k, \lambda, \mu)$ with $\mu \ge 2$ and $v \ge 5$ breaks the universal triangle ceiling, then necessarily $\mathcal{M} < 0$, which forces $\lambda^2 > 2k(\mu - 2)$.
 \end{enumerate}
 \end{theorem}
@@ -227,7 +227,7 @@ Each of (1)--(5) follows directly from Theorem~\ref{thm:master}(3) by verifying 
 \item For Conference graphs ($t = m + 2$, $m \ge 0$), the cleared margin expands to $12 m^3 + 67 m^2 + 114 m + 55 > 0$ (Lean Theorems~9, 18, 20).
 \item For Kneser $KG(n, 2)$ ($n = m + 6$, $m \ge 0$), the cleared margin (multiplied by $8$) expands to $m^6 + 29 m^5 + 321 m^4 + 1739 m^3 + 4802 m^2 + 6212 m + 2664 > 0$ (Lean Theorem~10).
 \item For $Sp(2m, q)$ ($a = q - 2 \ge 0$, $b = \mu - 3 \ge 0$), $2k\mu - 4k + 4\mu - \lambda^2 = 2ab^2 + 8ab + 6a + 3b^2 + 18b + 23 \ge 4\mu$, so multiplying by $v \ge 15$ strictly exceeds $4\mu$ (Lean Theorem~11).
-\item For the sporadic tower, exact integer arithmetic verifies $(2k\mu - 4k + 4\mu - \lambda^2)v > 4\mu$ for all six sporadic/geometric parameter sets (Lean Theorem~14, Python Suite~6, with explicit graph construction and $LDL^T$ certification for $27$-vertex Schlafli and $GQ(2,4)$ complement).
+\item For the sporadic tower, exact integer arithmetic verifies $(2k\mu - 4k + 4\mu - \lambda^2)v > 4\mu$ for the six sporadic/geometric parameter sets in Lean Theorem~14 (with $GQ(2,4)$ covered both by Lean Theorem~12 and Python Suite~6, alongside explicit graph construction and $LDL^T$ certification for $27$-vertex Schl\"afli and $GQ(2,4)$).
 \item Finally, if $\lambda^2 \le 2k(\mu - 2)$, then $2k\mu - 4k + 4\mu - \lambda^2 \ge 4\mu$, so multiplying by $v \ge 5$ gives $\mathcal{M} > 0$, proving (5) by contraposition (Lean Theorem~19).
 \end{itemize}
 \end{proof}
@@ -235,7 +235,7 @@ Each of (1)--(5) follows directly from Theorem~\ref{thm:master}(3) by verifying 
 \begin{theorem}[Local-Spectrum Closure of Boundary Families: $GQ(s,t)$ and $T(n)$]\label{thm:boundary}
 Even when the unconstrained parabola margin $\mathcal{M}$ turns negative (at large $s$ with $\mu=2$ or $n \ge 12$ with $\mu=4$), exact local-spectrum evaluation in \eqref{eq:srg_kappa} proves global ceiling saturation:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-\item \emph{All Generalized Quadrangles $GQ(s, t)$ ($s, t \ge 1$):} The collinearity graph of any $GQ(s, t)$ is $\srg((s+1)(st+1),\, s(t+1),\, s-1,\, t+1)$ whose neighborhood $N(w) \cong (t+1) K_s$ is a disjoint union of $t+1$ cliques of size $s$, giving $\spec(A_{N(w)}|_{\mathbf{1}^\perp}) \subseteq \{s-1, -1\}$. Both $f(s-1) = \frac{s-1}{4} + \frac{s(t-1)}{2} + 1$ and $f(-1) = f(s-1) + \frac{s}{t+1}$ strictly exceed $\frac{s-1}{4} + \frac{1}{(s+1)(st+1)}$, proving $\kcb(\Lgen_{GQ(s,t)}) = \frac{s-1}{4} + \frac{1}{(s+1)(st+1)}$ for all $s, t \ge 1$ (recovering the rook-graph law $K_{s+1}\times K_{s+1} = GQ(s, 1)$ of \cite{ErikssonC18}).
+\item \emph{All Generalized Quadrangles $GQ(s, t)$ ($s, t \ge 1$):} The collinearity graph of any $GQ(s, t)$ is $\srg((s+1)(st+1),\, s(t+1),\, s-1,\, t+1)$ whose neighborhood $N(w) \cong (t+1) K_s$ is a disjoint union of $t+1$ cliques of size $s$, giving $\spec(A_{N(w)}|_{\mathbf{1}^\perp}) \subseteq \{s-1, -1\}$. Both $f(s-1) = \frac{s-1}{4} + \frac{s(t-1)}{2} + 1$ and $f(-1) = f(s-1) + \frac{s}{t+1}$ strictly exceed $\frac{s-1}{4} + \frac{1}{(s+1)(st+1)}$, proving $\kcb(\Lgen_{GQ(s,t)}) = \frac{s-1}{4} + \frac{1}{(s+1)(st+1)}$ for all $s, t \ge 1$ (including the $v = 4$ base case $GQ(1,1) = C_4$, where $2kv = 16 > 4$ so $\kappa_{1\times 1} = 1 > \frac{1}{4}$ and $f(0) = 1 > \frac{1}{4}$ still yield $\kcb = \frac{1}{4}$, and recovering the rook-graph law $K_{s+1}\times K_{s+1} = GQ(s, 1)$ of \cite{ErikssonC18}).
 \item \emph{All Triangular Graphs $T(n) = J(n, 2)$ ($n \ge 4$):} For $T(n) = \srg(\binom{n}{2}, 2(n-2), n-2, 4)$, $N(w) \cong K_2 \square K_{n-2}$ has nontrivial adjacency spectrum $\{n-4\, (\times 1),\, 0\, (\times(n-3)),\, -2\, (\times(n-3))\}$. Evaluating \eqref{eq:srg_spec} gives the exact three-level excited BSM spectrum
 \[
   \spec\!\bigl(M^{(w)}(T(n))|_{\mathbf{1}^\perp}\bigr) = \left\{\frac{n + 6}{4}\ (\times 1),\quad \frac{3n - 2}{4}\ (\times(n-3)),\quad \frac{5n - 2}{4}\ (\times(n-3))\right\},
@@ -280,7 +280,14 @@ A classic phenomenon in spectral graph theory is the existence of non-isomorphic
 \end{theorem}
 
 \begin{proof}
-Part~(1) evaluates $f(x) = \frac{x(x-2)}{2} + \frac{3}{2}$ on the exact spectra of $2K_3$ and $C_6$ (Lean Theorem~15) and is independently certified by exact rational Sylvester $LDL^T$ inertia on both graphs in Python Suite~4 (plus direct $30\times 30$ Cartan-to-BSM Schur cross-checks in Suite~1). For Part~(2), exact rational $LDL^T$ inertia across all $28$ vertices of each graph in Python Suite~5 certifies $\kcb = \frac{43}{28}$ everywhere, proves that $T(8)$ has uniform excited minimum $\frac{7}{2}$, that $\mathrm{Chang}_3$ attains the exact parabola vertex $\frac{13}{4}$ (from a local eigenvalue $x = 3$) while never dropping below $\frac{13}{4}$, and traps the excited minima of $\mathrm{Chang}_1$ in $(\frac{32639}{10000}, \frac{32640}{10000})$ and $\mathrm{Chang}_2$ in $(\frac{32679}{10000}, \frac{32680}{10000})$. Lean Theorem~16 proves the exact strict ordering \eqref{eq:chang_sep} via cleared-integer inequalities ($80 < 81$, $48 < 49$, $9 < 12$, $43 < 91$).
+Part~(1) evaluates $f(x) = \frac{x(x-2)}{2} + \frac{3}{2}$ on the exact spectra of $2K_3$ and $C_6$ (Lean Theorem~15); since both $K_4 \times K_4$ and the Shrikhande graph are vertex-transitive (Cayley graphs on $\Z_4^2$), verifying $w = 0$ certifies all $16$ vertices, independently cross-checked by exact rational Sylvester $LDL^T$ inertia in Python Suite~4 (plus direct $30\times 30$ Cartan-to-BSM Schur matches in Suite~1). For Part~(2), Python Suite~5 computes the exact integer characteristic polynomial $\chi_{A_{N(w)}}(x) = \det(x I_{12} - A_{N(w)})$ via zero-float Faddeev--LeVerrier across all $4 \times 28 = 112$ vertices and certifies exact polynomial factorizations:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item $T(8)$ ($28/28$ vertices): $x^5(x-6)(x-4)(x+2)^5$, yielding uniform excited minimum $f(4) = \frac{7}{2}$.
+\item $\mathrm{Chang}_1$: $x^3(x-6)(x-2)(x+2)^5(x^2-2x-4)$ on $24$ vertices and $x^2(x-6)(x-2)^3(x+2)^6$ on $4$ vertices. By the universal polynomial identity $16 f(x) = 4(x^2-2x-4) + (104 - 16x)$ (Lean Theorem~16), the root $x = 1 + \sqrt{5}$ of $x^2 - 2x - 4$ yields exact $\lambda_1^{\min} = \frac{13}{2} - (1 + \sqrt{5}) = \frac{11}{2} - \sqrt{5}$ (while $1 - \sqrt{5}$ gives $\frac{11}{2} + \sqrt{5}$ and all rational roots $\{0, 2, -2\}$ give $f \ge \frac{7}{2}$).
+\item $\mathrm{Chang}_2$: $x(x-6)(x-2)(x+2)^5(x^2-2)(x^2-2x-2)$ on $24$ vertices and $x^2(x-6)(x+2)^5(x^2-2x-2)^2$ on $4$ vertices. By the universal identity $16 f(x) = 4(x^2-2x-2) + (96 - 16x)$ (Lean Theorem~16), the root $x = 1 + \sqrt{3}$ of $x^2 - 2x - 2$ yields exact $\lambda_1^{\min} = 6 - (1 + \sqrt{3}) = 5 - \sqrt{3}$ (while $x^2 - 2 = 0$ gives $6 \mp \frac{3\sqrt{2}}{2} > \frac{7}{2}$ and all rational roots give $f \ge \frac{7}{2}$).
+\item $\mathrm{Chang}_3$: $(x-6)(x-3)(x+1)(x+2)^5(x^2-x-1)^2$ on $18$ vertices (attaining the exact parabola vertex $f(3) = \frac{13}{4}$) and $(x-6)(x-1)^2(x+2)^5(x^2-x-3)^2$ on $10$ vertices ($\min f = \frac{45-5\sqrt{13}}{8} > \frac{13}{4}$).
+\end{itemize}
+Exact rational $LDL^T$ inertia on all $112$ BSM matrices in Python Suite~5 independently certifies $\kcb = \frac{43}{28}$ everywhere and confirms the exact excited minima and root-isolating rational brackets, while Lean Theorem~16 proves the exact strict ordering \eqref{eq:chang_sep} via cleared-integer inequalities ($80 < 81$, $48 < 49$, $9 < 12$, $43 < 91$).
 \end{proof}
 
 \section{Dual Machine Verification Architecture and Open Problems}\label{sec:verify}
@@ -295,7 +302,7 @@ All results are dual-verified with zero floating-point arithmetic in the public 
   formalizes $20$ substantive all-parameter theorems on the Master Equation entry reduction, parabola lower bound, Cauchy endpoint identity, $\mu = 1$ and $\mu = 2$ phase transition, saturation for Conference, Paley, Kneser, $Sp(2m,q)$, $GQ(s,t)$, $T(n)$, and $L_3(n)$ families, sporadic tower margins, and cospectral separation inequalities, compiled cleanly with \texttt{lean -DwarningAsError=true} (\texttt{Init}-only, zero \texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide}).
 \item \textbf{Layer~2 --- AST-Audited Zero-Float Exact $\Q$ Suite:} The pure Python standard-library script \texttt{verify/verify\_zero\_float.py} (\texttt{fractions.Fraction}, exact Bunch--Kaufman Sylvester $LDL^T$ inertia, exact Gauss--Jordan inverse), runtime AST-audited (\texttt{ZERO\_FLOAT\_AST\_CLEAN}), certifies $6$ suites across $16$ concrete SRGs (up to $50$-vertex Hoffman--Singleton), $8$ direct operator-level Cartan-to-BSM Schur matches, all $28$ vertices of $T(8)$ and $\mathrm{Chang}_{1,2,3}$, and the $9$-graph sporadic tower with deterministic digest
 \[
-  {\small\texttt{master\_sha256} = \texttt{d50b63aa7c42b0a831be64d7a40ba5c8d4b5ddd89c1bbad8244615bea4bda376}.}
+  {\small\texttt{master\_sha256} = \texttt{239266a819cd789ba903c95d20150f8b897c8da68572e41e215106cc48463429}.}
 \]
 \end{enumerate}
 
@@ -315,14 +322,14 @@ Thm~\ref{thm:master} (Master Eq) & Thms~1--5 (entry, $\mathbf{1}$, parabola, Cau
 Thm~\ref{thm:mu2} ($\mu=1 / \mu=2$) & Thms~6--8 (all $\mu=1$, $\mu\ge 2$ transition, atlas) & Suite~2 ($C_5$, Pet, $50$v HoSi, Clebsch + $8$-atlas) & Exact $\forall$ triangle-free SRGs \\
 Thm~\ref{thm:infinite} (Inf.\ + Sporadic) & Thms~9--11, 14, 18--20 (all params + tower) & Suites~3, 6 ($17$ concrete + $9$-graph tower) & Exact $\forall$ params (tower cond.\ on SRG params) \\
 Thm~\ref{thm:boundary} ($GQ, T(n)$) & Thms~12--13, 17 (all $s,t,n$) & Suite~3 ($T_{5..8}$, $K_{3..5}\times K_{3..5}$, $L_3(4..7)$) & Exact $\forall GQ(s,t)$, $\forall T(n)$ \\
-Thm~\ref{thm:cospectral} (Cospectral) & Thms~15--16 (exact rational and surd ordering) & Suites~4, 5 ($16$v and all $28$v of $T(8), \mathrm{Chang}_{1..3}$) & Exact global $LDL^T$ separation \\
+Thm~\ref{thm:cospectral} (Cospectral) & Thms~15--16 (ring reductions and surd order) & Suites~4, 5 (Faddeev charpoly + $LDL^T$ on $16$v, $28$v) & Exact global separation \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
 \paragraph{Open Problems.}
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-\item \textbf{Does Any $\mu \ge 2$ Primitive SRG Ever Break the Universal Triangle Ceiling?} Theorem~\ref{thm:infinite}(5) restricts any $\mu \ge 2$ ceiling-breaking SRG to the narrow regime $\lambda^2 > 2k(\mu - 2)$, and an exhaustive feasibility scan through $v \le 200$ leaves only rook graphs $K_m \times K_m$, triangular graphs $T(n)$ (both proved ceiling-saturating in Theorem~\ref{thm:boundary}), and the non-existent parameter set $(85, 14, 3, 2)$. Resolving whether $\mu = 1$ is the \emph{unique} ceiling-breaking regime among all primitive SRGs (for instance across arbitrary non-cyclic Latin square graphs $L_g(n)$ and Steiner $2$-designs $S(2, t, m)$) is a sharp open conjecture.
+\item \textbf{Does Any $\mu \ge 2$ Primitive SRG Ever Break the Universal Triangle Ceiling?} Theorem~\ref{thm:infinite}(5) restricts any $\mu \ge 2$ ceiling-breaking SRG to the narrow regime $\lambda^2 > 2k(\mu - 2)$, and an exhaustive feasibility scan through $v \le 200$ leaves only rook graphs $K_m \times K_m$, triangular graphs $T(n)$ (both proved ceiling-saturating in Theorem~\ref{thm:boundary}), and the recently ruled-out parameter set $(85, 14, 3, 2)$ \cite{ShpectorovZhao2025}. Resolving whether $\mu = 1$ is the \emph{unique} ceiling-breaking regime among all primitive SRGs (for instance across arbitrary non-cyclic Latin square graphs $L_g(n)$ and Steiner $2$-designs $S(2, t, m)$) is a sharp open conjecture.
 \item \textbf{Extension to Distance-Regular Graphs of Diameter $D \ge 3$:} On a distance-regular graph with intersection array $\{b_0, \dots, b_{D-1}; c_1, \dots, c_D\}$, every $2$-hop non-neighbor still shares the uniform denominator $c_z^{(w)} \equiv c_2$, so $Q_{\mathrm{2hop}}^{(w)}$ again collapses to a quadratic polynomial in $A_{N(w)}$ whenever $N(w)$ carries no $3$-hop leakage, unifying Theorem~\ref{thm:master} with the Deligne Taylor-graph law of \cite{ErikssonC19}.
 \item \textbf{Cospectral Completeness of the Full Quantum BSM Multiset:} Determine whether the multiset of excited BSM spectra $\{\spec(M^{(w)}(G))\}_{w \in V}$ forms a complete graph invariant on larger cospectral SRG families such as the $15$ Paulus graphs $\srg(25, 12, 5, 6)$ and the $32{,}548$ graphs $\srg(36, 15, 6, 6)$.
 \end{enumerate}
@@ -348,6 +355,9 @@ L.~Eriksson, \emph{The Nonlocal Quantum Bochner--Sherman--Morrison Formula for D
 
 \bibitem{ErikssonC19}
 L.~Eriksson, \emph{The Complete Cartan--Killing Classification of Complete Bakry--\'Emery Ricci Curvature Across All Nine Irreducible Root Systems and the Deligne Exceptional Series}, AIRR Research Record \texttt{ARR-2026-74AQQY7PQ69B2A2F} v1 (2026), \url{https://airr.science/papers/ARR-2026-74AQQY7PQ69B2A2F/}.
+
+\bibitem{ShpectorovZhao2025}
+S.~Shpectorov and C.~Zhao, \emph{Non-existence of strongly regular graphs with parameters $(85, 14, 3, 2)$}, arXiv:2504.02449 (2025).
 \end{thebibliography}
 
 \end{document}

@@ -67,14 +67,14 @@ theorem srg_master_parabola_lower_bound (k lam mu x : Int) :
   · grind
   · exact sq_nonneg_int (2 * x - lam)
 
-/-- Theorem 4: Exact Cauchy-interlacing endpoint identity.
-If `x` is a global SRG eigenvalue satisfying `x^2 - (lam - mu)*x - (k - mu) = 0`, then
-`4*mu*f(x) = ((2k + lam) - 4x)*mu` (exact cancellation of `-k/mu + 1`!). -/
-theorem srg_cauchy_interlacing_endpoint_identity (k lam mu x : Int)
-    (hroot : x * x - (lam - mu) * x - (k - mu) = 0) :
+/-- Theorem 4: Exact Cauchy-interlacing endpoint identity (unconditional ring identity in `Int[x]`).
+For EVERY `(k, lam, mu, x)`, `4*mu*f(x) = 4*(x^2 - (lam - mu)*x - (k - mu)) + (2k + lam - 4x)*mu`.
+Because this holds identically as a polynomial identity in `Z[x]` (hence over `R`), evaluating at
+either global SRG root `r, s ∈ R` (including irrational Conference roots) annihilates the first term
+and yields `f(r) = (2k + lam)/4 - r`, `f(s) = (2k + lam)/4 - s`. -/
+theorem srg_cauchy_interlacing_endpoint_identity (k lam mu x : Int) :
     4 * (x * x - lam * x) + (2 * k + lam) * mu - 4 * k + 4 * mu
-      = (2 * k + lam - 4 * x) * mu := by
-  have h1 : x * x - lam * x = -mu * x + k - mu := by grind
+      = 4 * (x * x - (lam - mu) * x - (k - mu)) + (2 * k + lam - 4 * x) * mu := by
   grind
 
 /-- Theorem 5: Universal `1x1` off-diagonal dominance for every connected SRG (`v >= 5`, `k >= 2`):
@@ -308,32 +308,28 @@ theorem cospectral_shrikhande_vs_rook_separation :
   decide
 
 /-- Theorem 16: Exact four-way excited BSM separation of all four cospectral `srg(28, 12, 6, 4)`
-graphs (`T(8)`, `Chang_1`, `Chang_2`, `Chang_3`): all share global curvature `43/28`, yet their
-excited BSM minima are strictly ordered `13/4 < (11 - 2*sqrt(5))/2 < 5 - sqrt(3) < 7/2`! -/
-theorem cospectral_t8_vs_chang_separation :
-    -- For (28, 12, 6, 4), 16*f(x) = 4*(x^2 - 6x) + 88; parabola vertex at x = 3 gives 16*f(3) = 52 -> 13/4!
-    -- Chang_1 excited root: x = 3 +- sqrt(5) -> f = 11/2 - sqrt(5)? Wait:
-    -- Let's check: f(x) = (x-3)^2/4 + 13/4!
-    --   T(8): x = 4 -> (1)/4 + 13/4 = 14/4 = 7/2 = 3.50000!
-    --   Chang_3: x = 3 -> 0 + 13/4 = 13/4 = 3.25000 (hits EXACT parabola vertex!)
-    --   Chang_2: 5 - sqrt(3) ≈ 3.26795 (minimal poly y^2 - 10y + 22 = 0)
-    --   Chang_1: 11/2 - sqrt(5) ≈ 3.26393 (minimal poly 4y^2 - 44y + 101 = 0)
-    -- Exact cleared integer inequalities proving:
-    --   3.25 < 11/2 - sqrt(5) < 5 - sqrt(3) < 3.5:
-    --   (1) 13/4 < 11/2 - sqrt(5)  <=>  sqrt(5) < 9/4  <=>  80 < 81!
-    --   (2) 11/2 - sqrt(5) < 5 - sqrt(3)  <=>  1/2 + sqrt(3) < sqrt(5)  <=>  1/4 + 3 + sqrt(3) < 5  <=>  sqrt(3) < 7/4  <=>  48 < 49!
-    --   (3) 5 - sqrt(3) < 7/2  <=>  3/2 < sqrt(3)  <=>  9 < 12!
-    --   (4) 43/28 < 13/4  <=>  43 < 91!
+graphs (`T(8)`, `Chang_1`, `Chang_2`, `Chang_3`):
+- Universal ring reductions in `Z[x]` (hence over `R`) for `16*f(x) = 4*(x^2 - 6x) + 88`:
+  - Modulo `x^2 - 2x - 4` (`Chang_1` local factor, root `x = 1 + sqrt(5)`):
+    `16*f(x) = 4*(x^2 - 2x - 4) + (104 - 16*x)`, hence `f(1 + sqrt(5)) = 13/2 - (1 + sqrt(5)) = 11/2 - sqrt(5)`.
+  - Modulo `x^2 - 2x - 2` (`Chang_2` local factor, root `x = 1 + sqrt(3)`):
+    `16*f(x) = 4*(x^2 - 2x - 2) + (96 - 16*x)`, hence `f(1 + sqrt(3)) = 6 - (1 + sqrt(3)) = 5 - sqrt(3)`.
+- Exact evaluations `f(3) = 13/4` (`Chang_3` parabola vertex) and `f(4) = 7/2` (`T(8)`).
+- Strict cleared-integer ordering `43/28 < 13/4 < 11/2 - sqrt(5) < 5 - sqrt(3) < 7/2`. -/
+theorem cospectral_t8_vs_chang_separation (x : Int) :
+    (4 * (x * x - 6 * x) + 88 = 4 * (x * x - 2 * x - 4) + (104 - 16 * x)) ∧
+    (4 * (x * x - 6 * x) + 88 = 4 * (x * x - 2 * x - 2) + (96 - 16 * x)) ∧
     (4 * ((3 : Int) * 3 - 6 * 3) + 88 = 52 ∧ 4 * ((4 : Int) * 4 - 6 * 4) + 88 = 56) ∧
     ((5 : Int) * 16 < 9 * 9) ∧
     ((3 : Int) * 16 < 7 * 7) ∧
     ((3 : Int) * 3 < 3 * 4) ∧
     ((43 : Int) < 13 * 7) := by
+  refine ⟨by grind, by grind, ?_⟩
   decide
 
 /-- Theorem 17: Exact Latin square graph `L_g(n)` parabola criterion and `L_3(n)` saturation
 (`v = n^2`, `k = 3(n-1)`, `lam = n`, `mu = 6`): for the cyclic-group `L_3(n)` local spectrum
-with `x ∈ {n - 3, 1, 0, -1, -2}`, `f(n - 3) = (3n + 6)/4` strictly exceeds `n/4 + 1/n^2` for ALL `n >= 4`! -/
+with `x ∈ {n - 3, 1, 0, -2, -3}`, `f(n - 3) = (3n + 6)/4` strictly exceeds `n/4 + 1/n^2` for ALL `n >= 4`! -/
 theorem latin_square_l3_saturation (n : Int) (hn : n ≥ 4) :
     let k := 3 * (n - 1)
     let lam := n

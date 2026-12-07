@@ -498,7 +498,7 @@ def suite1_master_and_cartan():
         ("Kneser_KG62", build_kneser(6), False),
         ("Paley_17", build_paley_prime(17), False),
         ("Rook_K5xK5", build_rook(5), False),
-        ("GQ24_comp", adj_gq, False),
+        ("GQ24_Schlafli_comp", adj_gq, False),
         ("Schlafli", adj_sc, False),
         ("Sp4_3", build_sp4_q(3), False),
         ("Hoffman_Singleton", build_hoffman_singleton(), False),
@@ -613,55 +613,151 @@ def suite4_cospectral_16():
     }
 
 
+def int_poly_mul(p, q):
+    """Exact integer polynomial multiplication, lowest degree first."""
+    out = [0] * (len(p) + len(q) - 1)
+    for i, a in enumerate(p):
+        if a == 0:
+            continue
+        for j, b in enumerate(q):
+            out[i + j] += a * b
+    return out
+
+
+def int_poly_from_factors(factors):
+    p = [1]
+    for f in factors:
+        p = int_poly_mul(p, f)
+    return p
+
+
+def int_charpoly_faddeev(A):
+    """Exact zero-float integer characteristic polynomial det(xI - A) via Faddeev-LeVerrier.
+    Returns coefficients [c_0, c_1, ..., c_n] (lowest degree first, c_n = 1)."""
+    n = len(A)
+    B = [[1 if i == j else 0 for j in range(n)] for i in range(n)]
+    c = [0] * (n + 1)
+    c[n] = 1
+    for k in range(1, n + 1):
+        AB = [[sum(A[i][m] * B[m][j] for m in range(n)) for j in range(n)] for i in range(n)]
+        tr = sum(AB[i][i] for i in range(n))
+        assert tr % k == 0, f"Faddeev-LeVerrier trace not divisible by {k}"
+        ck = -(tr // k)
+        c[n - k] = ck
+        if k < n:
+            B = [[AB[i][j] + (ck if i == j else 0) for j in range(n)] for i in range(n)]
+    return c
+
+
 def suite5_cospectral_28_chang():
     fam = build_chang_family()
     ceil = Fraction(43, 28)
-    # Check ALL 28 vertices of ALL 4 graphs!
+    # Check ALL 28 vertices of ALL 4 graphs via BOTH exact Faddeev-LeVerrier charpoly AND exact LDL^T inertia!
     res = {"params": [28, 12, 6, 4], "common_kappa": str(ceil), "graphs": {}}
-    # Expected global min excited eigenvalue across all 28 vertices:
-    #   T(8):    exact 7/2 = 3.50000
-    #   Chang_1: 11/2 - sqrt(5) in (32639/10000, 32640/10000)
-    #   Chang_2: 5 - sqrt(3)    in (32679/10000, 32680/10000)
-    #   Chang_3: exact 13/4 = 3.25000 (hits parabola vertex!)
+
+    px = [0, 1]
+    pm6 = [-6, 1]
+    pm4 = [-4, 1]
+    pm3 = [-3, 1]
+    pm2 = [-2, 1]
+    pm1 = [-1, 1]
+    pp1 = [1, 1]
+    pp2 = [2, 1]
+    q_c1 = [-4, -2, 1]      # x^2 - 2x - 4, root 1 + sqrt(5) -> f(x) = 11/2 - sqrt(5)
+    q_c2a = [-2, 0, 1]      # x^2 - 2
+    q_c2b = [-2, -2, 1]     # x^2 - 2x - 2, root 1 + sqrt(3) -> f(x) = 5 - sqrt(3)
+    q_c3a = [-1, -1, 1]     # x^2 - x - 1
+    q_c3b = [-3, -1, 1]     # x^2 - x - 3
+
+    cp_T8 = int_poly_from_factors([px] * 5 + [pm6, pm4] + [pp2] * 5)
+    cp_C1_a = int_poly_from_factors([px] * 3 + [pm6, pm2] + [pp2] * 5 + [q_c1])
+    cp_C1_b = int_poly_from_factors([px] * 2 + [pm6] + [pm2] * 3 + [pp2] * 6)
+    cp_C2_a = int_poly_from_factors([px, pm6, pm2] + [pp2] * 5 + [q_c2a, q_c2b])
+    cp_C2_b = int_poly_from_factors([px] * 2 + [pm6] + [pp2] * 5 + [q_c2b] * 2)
+    cp_C3_a = int_poly_from_factors([pm6, pm3, pp1] + [pp2] * 5 + [q_c3a] * 2)
+    cp_C3_b = int_poly_from_factors([pm6] + [pm1] * 2 + [pp2] * 5 + [q_c3b] * 2)
+
     for name, adj in fam.items():
         assert verify_srg_params(adj) == (28, 12, 6, 4)
-        # Verify global curvature 43/28 on ALL 28 vertices
         Ms = [build_srg_master_exact(adj, w, 28, 12, 6, 4) for w in range(28)]
         for M in Ms:
             assert shifted_inertia(M, ceil) == (11, 1, 0)
+        cps = []
+        for w in range(28):
+            nw = [u for u in range(28) if adj[w][u] == 1]
+            A_nw = [[adj[u][v] for v in nw] for u in nw]
+            cps.append(int_charpoly_faddeev(A_nw))
+
         if name == "T(8)":
-            # Every vertex has exact excited min 7/2 (n_neg=1, n_zero=1 at 7/2)
+            assert all(cp == cp_T8 for cp in cps)
             for M in Ms:
                 assert shifted_inertia(M, Fraction(7, 2)) == (10, 1, 1)
-            res["graphs"][name] = {"excited_min": "7/2", "exact_vertex_hit": False}
+            res["graphs"][name] = {
+                "excited_min": "7/2",
+                "charpoly_types": {"x^5(x-6)(x-4)(x+2)^5": 28},
+                "exact_vertex_hit": False,
+            }
         elif name == "Chang_3":
-            # At least one vertex hits EXACT parabola vertex 13/4, and NO vertex goes below 13/4!
+            n_a = sum(1 for cp in cps if cp == cp_C3_a)
+            n_b = sum(1 for cp in cps if cp == cp_C3_b)
+            assert n_a == 18 and n_b == 10
             hits = 0
             for M in Ms:
                 in_v = shifted_inertia(M, Fraction(13, 4))
-                assert in_v[2] == 1  # only 43/28 is below 13/4
+                assert in_v[2] == 1
                 if in_v[1] >= 1:
                     hits += 1
-            assert hits > 0
-            res["graphs"][name] = {"excited_min": "13/4", "vertices_hitting_13_4": hits}
+            assert hits == 18
+            res["graphs"][name] = {
+                "excited_min": "13/4",
+                "charpoly_types": {
+                    "(x-6)(x-3)(x+1)(x+2)^5(x^2-x-1)^2": n_a,
+                    "(x-6)(x-1)^2(x+2)^5(x^2-x-3)^2": n_b,
+                },
+                "vertices_hitting_13_4": hits,
+            }
         elif name == "Chang_1":
+            n_a = sum(1 for cp in cps if cp == cp_C1_a)
+            n_b = sum(1 for cp in cps if cp == cp_C1_b)
+            assert n_a == 24 and n_b == 4
             lo, hi = Fraction(32639, 10000), Fraction(32640, 10000)
             hits = 0
             for M in Ms:
                 assert shifted_inertia(M, lo)[2] == 1
                 if shifted_inertia(M, hi)[2] >= 2:
                     hits += 1
-            assert hits > 0
-            res["graphs"][name] = {"excited_min_bracket": [str(lo), str(hi)], "vertices_in_bracket": hits}
+            assert hits == 24
+            res["graphs"][name] = {
+                "excited_min_exact": "11/2 - sqrt(5)",
+                "local_minimal_factor": "x^2 - 2x - 4",
+                "excited_min_bracket": [str(lo), str(hi)],
+                "charpoly_types": {
+                    "x^3(x-6)(x-2)(x+2)^5(x^2-2x-4)": n_a,
+                    "x^2(x-6)(x-2)^3(x+2)^6": n_b,
+                },
+                "vertices_attaining_min": hits,
+            }
         elif name == "Chang_2":
+            n_a = sum(1 for cp in cps if cp == cp_C2_a)
+            n_b = sum(1 for cp in cps if cp == cp_C2_b)
+            assert n_a == 24 and n_b == 4
             lo, hi = Fraction(32679, 10000), Fraction(32680, 10000)
             hits = 0
             for M in Ms:
                 assert shifted_inertia(M, lo)[2] == 1
                 if shifted_inertia(M, hi)[2] >= 2:
                     hits += 1
-            assert hits > 0
-            res["graphs"][name] = {"excited_min_bracket": [str(lo), str(hi)], "vertices_in_bracket": hits}
+            assert hits == 28
+            res["graphs"][name] = {
+                "excited_min_exact": "5 - sqrt(3)",
+                "local_minimal_factor": "x^2 - 2x - 2",
+                "excited_min_bracket": [str(lo), str(hi)],
+                "charpoly_types": {
+                    "x(x-6)(x-2)(x+2)^5(x^2-2)(x^2-2x-2)": n_a,
+                    "x^2(x-6)(x+2)^5(x^2-2x-2)^2": n_b,
+                },
+                "vertices_attaining_min": hits,
+            }
     return res
 
 
@@ -676,7 +772,7 @@ def suite6_sporadic_tower():
 
     tower = [
         ("Schlafli_E6", 27, 16, 10, 8),
-        ("GQ24_comp", 27, 10, 1, 5),
+        ("GQ24_Schlafli_comp", 27, 10, 1, 5),
         ("GQ33_Sp43", 40, 12, 2, 4),
         ("GQ42_U42", 45, 12, 3, 3),
         ("GQ39_112", 112, 30, 2, 10),
@@ -685,7 +781,7 @@ def suite6_sporadic_tower():
         ("Conway_Co2", 2300, 891, 378, 324),
         ("Fischer_Fi22", 3510, 693, 180, 126),
     ]
-    res = {"concrete_27_inertias": {"Schlafli": list(in_sc), "GQ24_comp": list(in_gq)}, "tower": {}}
+    res = {"concrete_27_inertias": {"Schlafli": list(in_sc), "GQ24_Schlafli_comp": list(in_gq)}, "tower": {}}
     for name, v, k, lam, mu in tower:
         # Check SRG divisibility k*(k - lam - 1) == mu*(v - k - 1)
         assert k * (k - lam - 1) == mu * (v - k - 1)

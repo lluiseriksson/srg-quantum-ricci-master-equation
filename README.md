@@ -19,4 +19,4 @@ This repository contains the manuscript (`paper/paper.tex`, `paper/ARR-2026-2F5Z
    ```bash
    python3 verify/verify_zero_float.py
    ```
-   `ZERO_FLOAT_AST_CLEAN`, pure standard library (`fractions.Fraction` + Bunch–Kaufman Sylvester $LDL^T$ inertia), 6/6 suites (`master_sha256: d50b63aa7c42b0a831be64d7a40ba5c8d4b5ddd89c1bbad8244615bea4bda376`).
+   `ZERO_FLOAT_AST_CLEAN`, pure standard library (`fractions.Fraction` + Faddeev–LeVerrier integer characteristic polynomials + Bunch–Kaufman Sylvester $LDL^T$ inertia), 6/6 suites (`master_sha256: 239266a819cd789ba903c95d20150f8b897c8da68572e41e215106cc48463429`).
