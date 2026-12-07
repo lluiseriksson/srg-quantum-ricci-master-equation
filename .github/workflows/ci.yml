@@ -1,0 +1,27 @@
+name: Dual Verification CI (Lean 4.36.0 + Zero-Float Exact Q Verifier)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Layer 1 — Standalone Init-Only Lean 4.36.0 (-DwarningAsError=true)
+        run: |
+          lean --version
+          lean -DwarningAsError=true lean/SrgQuantumRicciMasterEquation.lean
+
+      - name: Layer 2 — AST-Audited Zero-Float Exact Rational Verifier (6 Suites)
+        run: |
+          python3 -u verify/verify_zero_float.py

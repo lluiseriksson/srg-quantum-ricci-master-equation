@@ -1,0 +1,739 @@
+{
+  "arr_id": "ARR-2026-2F5ZQCTWKZ803TTQ",
+  "ast_audit": "ZERO_FLOAT_AST_CLEAN",
+  "master_sha256": "d50b63aa7c42b0a831be64d7a40ba5c8d4b5ddd89c1bbad8244615bea4bda376",
+  "suite1_master_cartan": {
+    "C_5": {
+      "cartan_schur": true,
+      "master_exact": true,
+      "params": [
+        5,
+        2,
+        0,
+        1
+      ]
+    },
+    "Clebsch": {
+      "cartan_schur": true,
+      "master_exact": true,
+      "params": [
+        16,
+        5,
+        0,
+        2
+      ]
+    },
+    "GQ24_comp": {
+      "cartan_schur": false,
+      "master_exact": true,
+      "params": [
+        27,
+        10,
+        1,
+        5
+      ]
+    },
+    "Hoffman_Singleton": {
+      "cartan_schur": false,
+      "master_exact": true,
+      "params": [
+        50,
+        7,
+        0,
+        1
+      ]
+    },
+    "Kneser_KG62": {
+      "cartan_schur": false,
+      "master_exact": true,
+      "params": [
+        15,
+        6,
+        1,
+        3
+      ]
+    },
+    "Paley_13": {
+      "cartan_schur": true,
+      "master_exact": true,
+      "params": [
+        13,
+        6,
+        2,
+        3
+      ]
+    },
+    "Paley_17": {
+      "cartan_schur": false,
+      "master_exact": true,
+      "params": [
+        17,
+        8,
+        3,
+        4
+      ]
+    },
+    "Petersen": {
+      "cartan_schur": true,
+      "master_exact": true,
+      "params": [
+        10,
+        3,
+        0,
+        1
+      ]
+    },
+    "Rook_K3xK3": {
+      "cartan_schur": true,
+      "master_exact": true,
+      "params": [
+        9,
+        4,
+        1,
+        2
+      ]
+    },
+    "Rook_K4xK4": {
+      "cartan_schur": true,
+      "master_exact": true,
+      "params": [
+        16,
+        6,
+        2,
+        2
+      ]
+    },
+    "Rook_K5xK5": {
+      "cartan_schur": false,
+      "master_exact": true,
+      "params": [
+        25,
+        8,
+        3,
+        2
+      ]
+    },
+    "Schlafli": {
+      "cartan_schur": false,
+      "master_exact": true,
+      "params": [
+        27,
+        16,
+        10,
+        8
+      ]
+    },
+    "Shrikhande": {
+      "cartan_schur": true,
+      "master_exact": true,
+      "params": [
+        16,
+        6,
+        2,
+        2
+      ]
+    },
+    "Sp4_3": {
+      "cartan_schur": false,
+      "master_exact": true,
+      "params": [
+        40,
+        12,
+        2,
+        4
+      ]
+    },
+    "Triangular_T5": {
+      "cartan_schur": true,
+      "master_exact": true,
+      "params": [
+        10,
+        6,
+        3,
+        4
+      ]
+    },
+    "Triangular_T6": {
+      "cartan_schur": false,
+      "master_exact": true,
+      "params": [
+        15,
+        8,
+        4,
+        4
+      ]
+    }
+  },
+  "suite2_mu2_phase": {
+    "concrete": {
+      "C_5": {
+        "inertia": [
+          1,
+          1,
+          0
+        ],
+        "kappa": "0",
+        "params": [
+          5,
+          2,
+          0,
+          1
+        ]
+      },
+      "Clebsch": {
+        "inertia": [
+          4,
+          1,
+          0
+        ],
+        "kappa": "1/16",
+        "params": [
+          16,
+          5,
+          0,
+          2
+        ]
+      },
+      "Hoffman_Singleton": {
+        "inertia": [
+          1,
+          6,
+          0
+        ],
+        "kappa": "-5/2",
+        "params": [
+          50,
+          7,
+          0,
+          1
+        ]
+      },
+      "Petersen": {
+        "inertia": [
+          1,
+          2,
+          0
+        ],
+        "kappa": "-1/2",
+        "params": [
+          10,
+          3,
+          0,
+          1
+        ]
+      }
+    },
+    "triangle_free_atlas": {
+      "C_5": {
+        "kappa": "0",
+        "params": [
+          5,
+          2,
+          0,
+          1
+        ]
+      },
+      "Clebsch": {
+        "kappa": "1/16",
+        "params": [
+          16,
+          5,
+          0,
+          2
+        ]
+      },
+      "Gewirtz": {
+        "kappa": "1/56",
+        "params": [
+          56,
+          10,
+          0,
+          2
+        ]
+      },
+      "Higman_Sims": {
+        "kappa": "1/100",
+        "params": [
+          100,
+          22,
+          0,
+          6
+        ]
+      },
+      "Hoffman_Singleton": {
+        "kappa": "-5/2",
+        "params": [
+          50,
+          7,
+          0,
+          1
+        ]
+      },
+      "M_22": {
+        "kappa": "1/77",
+        "params": [
+          77,
+          16,
+          0,
+          4
+        ]
+      },
+      "Moore_57": {
+        "kappa": "-55/2",
+        "params": [
+          3250,
+          57,
+          0,
+          1
+        ]
+      },
+      "Petersen": {
+        "kappa": "-1/2",
+        "params": [
+          10,
+          3,
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "suite3_infinite": {
+    "Kneser_KG62": {
+      "inertia": [
+        5,
+        1,
+        0
+      ],
+      "kappa": "19/60",
+      "params": [
+        15,
+        6,
+        1,
+        3
+      ]
+    },
+    "Kneser_KG72": {
+      "inertia": [
+        9,
+        1,
+        0
+      ],
+      "kappa": "67/84",
+      "params": [
+        21,
+        10,
+        3,
+        6
+      ]
+    },
+    "L3_4": {
+      "inertia": [
+        8,
+        1,
+        0
+      ],
+      "kappa": "17/16",
+      "params": [
+        16,
+        9,
+        4,
+        6
+      ]
+    },
+    "L3_5": {
+      "inertia": [
+        11,
+        1,
+        0
+      ],
+      "kappa": "129/100",
+      "params": [
+        25,
+        12,
+        5,
+        6
+      ]
+    },
+    "L3_6": {
+      "inertia": [
+        14,
+        1,
+        0
+      ],
+      "kappa": "55/36",
+      "params": [
+        36,
+        15,
+        6,
+        6
+      ]
+    },
+    "L3_7": {
+      "inertia": [
+        17,
+        1,
+        0
+      ],
+      "kappa": "347/196",
+      "params": [
+        49,
+        18,
+        7,
+        6
+      ]
+    },
+    "Paley_13": {
+      "inertia": [
+        5,
+        1,
+        0
+      ],
+      "kappa": "15/26",
+      "params": [
+        13,
+        6,
+        2,
+        3
+      ]
+    },
+    "Paley_17": {
+      "inertia": [
+        7,
+        1,
+        0
+      ],
+      "kappa": "55/68",
+      "params": [
+        17,
+        8,
+        3,
+        4
+      ]
+    },
+    "Paley_29": {
+      "inertia": [
+        13,
+        1,
+        0
+      ],
+      "kappa": "89/58",
+      "params": [
+        29,
+        14,
+        6,
+        7
+      ]
+    },
+    "Paley_9": {
+      "inertia": [
+        3,
+        1,
+        0
+      ],
+      "kappa": "13/36",
+      "params": [
+        9,
+        4,
+        1,
+        2
+      ]
+    },
+    "Rook_K5xK5": {
+      "inertia": [
+        7,
+        1,
+        0
+      ],
+      "kappa": "79/100",
+      "params": [
+        25,
+        8,
+        3,
+        2
+      ]
+    },
+    "Sp4_2": {
+      "inertia": [
+        5,
+        1,
+        0
+      ],
+      "kappa": "19/60",
+      "params": [
+        15,
+        6,
+        1,
+        3
+      ]
+    },
+    "Sp4_3": {
+      "inertia": [
+        11,
+        1,
+        0
+      ],
+      "kappa": "21/40",
+      "params": [
+        40,
+        12,
+        2,
+        4
+      ]
+    },
+    "Triangular_T5": {
+      "inertia": [
+        5,
+        1,
+        0
+      ],
+      "kappa": "17/20",
+      "params": [
+        10,
+        6,
+        3,
+        4
+      ]
+    },
+    "Triangular_T6": {
+      "inertia": [
+        7,
+        1,
+        0
+      ],
+      "kappa": "16/15",
+      "params": [
+        15,
+        8,
+        4,
+        4
+      ]
+    },
+    "Triangular_T7": {
+      "inertia": [
+        9,
+        1,
+        0
+      ],
+      "kappa": "109/84",
+      "params": [
+        21,
+        10,
+        5,
+        4
+      ]
+    },
+    "Triangular_T8": {
+      "inertia": [
+        11,
+        1,
+        0
+      ],
+      "kappa": "43/28",
+      "params": [
+        28,
+        12,
+        6,
+        4
+      ]
+    }
+  },
+  "suite4_cospectral_16": {
+    "common_kappa": "9/16",
+    "params": [
+      16,
+      6,
+      2,
+      2
+    ],
+    "rook_K4xK4_spec": [
+      [
+        "9/16",
+        1
+      ],
+      [
+        "3/2",
+        1
+      ],
+      [
+        "3",
+        4
+      ]
+    ],
+    "shrikhande_spec": [
+      [
+        "9/16",
+        1
+      ],
+      [
+        "1",
+        2
+      ],
+      [
+        "3",
+        2
+      ],
+      [
+        "11/2",
+        1
+      ]
+    ]
+  },
+  "suite5_cospectral_28": {
+    "common_kappa": "43/28",
+    "graphs": {
+      "Chang_1": {
+        "excited_min_bracket": [
+          "32639/10000",
+          "408/125"
+        ],
+        "vertices_in_bracket": 24
+      },
+      "Chang_2": {
+        "excited_min_bracket": [
+          "32679/10000",
+          "817/250"
+        ],
+        "vertices_in_bracket": 28
+      },
+      "Chang_3": {
+        "excited_min": "13/4",
+        "vertices_hitting_13_4": 18
+      },
+      "T(8)": {
+        "exact_vertex_hit": false,
+        "excited_min": "7/2"
+      }
+    },
+    "params": [
+      28,
+      12,
+      6,
+      4
+    ]
+  },
+  "suite6_sporadic": {
+    "concrete_27_inertias": {
+      "GQ24_comp": [
+        9,
+        1,
+        0
+      ],
+      "Schlafli": [
+        15,
+        1,
+        0
+      ]
+    },
+    "tower": {
+      "Conway_Co2": {
+        "choi_dim": 12167000000,
+        "kappa": "217351/2300",
+        "min_1x1": "540",
+        "parabola_margin": "767049/2300",
+        "params": [
+          2300,
+          891,
+          378,
+          324
+        ]
+      },
+      "Fischer_Fi22": {
+        "choi_dim": 43243551000,
+        "kappa": "157951/3510",
+        "min_1x1": "783/2",
+        "parabola_margin": "6823433/24570",
+        "params": [
+          3510,
+          693,
+          180,
+          126
+        ]
+      },
+      "GQ24_comp": {
+        "choi_dim": 19683,
+        "kappa": "31/108",
+        "min_1x1": "21/4",
+        "parabola_margin": "2113/540",
+        "params": [
+          27,
+          10,
+          1,
+          5
+        ]
+      },
+      "GQ33_Sp43": {
+        "choi_dim": 64000,
+        "kappa": "21/40",
+        "min_1x1": "13/2",
+        "parabola_margin": "149/40",
+        "params": [
+          40,
+          12,
+          2,
+          4
+        ]
+      },
+      "GQ39_112": {
+        "choi_dim": 1404928,
+        "kappa": "57/112",
+        "min_1x1": "31/2",
+        "parabola_margin": "7219/560",
+        "params": [
+          112,
+          30,
+          2,
+          10
+        ]
+      },
+      "GQ42_U42": {
+        "choi_dim": 91125,
+        "kappa": "139/180",
+        "min_1x1": "27/4",
+        "parabola_margin": "401/180",
+        "params": [
+          45,
+          12,
+          3,
+          3
+        ]
+      },
+      "McLaughlin": {
+        "choi_dim": 20796875,
+        "kappa": "4127/550",
+        "min_1x1": "127/2",
+        "parabola_margin": "785069/15400",
+        "params": [
+          275,
+          112,
+          30,
+          56
+        ]
+      },
+      "Schlafli_E6": {
+        "choi_dim": 19683,
+        "kappa": "137/54",
+        "min_1x1": "21/2",
+        "parabola_margin": "829/216",
+        "params": [
+          27,
+          16,
+          10,
+          8
+        ]
+      },
+      "Suzuki": {
+        "choi_dim": 5658783768,
+        "kappa": "44551/1782",
+        "min_1x1": "233",
+        "parabola_margin": "1273235/7128",
+        "params": [
+          1782,
+          416,
+          100,
+          96
+        ]
+      }
+    }
+  }
+}
